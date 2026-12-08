@@ -15,14 +15,15 @@ void ft_create_stack(int i, char **av, t_stack *a)
 				j++;
 			else
 			{
-				nbr = atoi(&av[i][j]);
+				nbr = ft_covert_nbr(&av[i][j]);
 				tmp = ft_create_content(nbr, &a->bottom);
 				if (a->top == NULL)
 					a->top = tmp;
-				while (av[i][j] && av[i][j] >= '0' && av[i][j] <= '9')
+				while (av[i][j])
 					j++;
 			}
 		}
 		i++;
 	}
 }
+

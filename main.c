@@ -19,6 +19,7 @@ int main(int ac, char **av)
 				return (1);
 			}
 		ft_create_stack(index,av, &a);
+		ft_check_double(a.top);
 	}
 	else
 		printf("ERROR");

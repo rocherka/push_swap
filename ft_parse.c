@@ -30,8 +30,10 @@ int	ft_parse(char **av)
 		j = 0;
 		while (av[i][j])
 		{
-			if (av[i][j] != ' ' && !(av[i][j] >= '0' && av[i][j] <= '9'))
+			if (av[i][j] != ' ' && !(av[i][j] >= '0' && av[i][j] <= '9') && !(av[i][j] == '+' || av[i][j] == '-'))
 				return (0);
+			else if ((av[i][j] == '+' || av[i][j] == '-') && !(av[i][j + 1] >= '0' && av[i][j + 1] <= '9'))
+				return(0);
 			j++;
 		}
 		i++;
