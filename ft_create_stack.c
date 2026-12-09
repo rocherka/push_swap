@@ -15,7 +15,7 @@ void	ft_create_stack(int i, char **av, t_stack *a)
 				j++;
 			else
 			{
-				nbr = ft_atol(&av[i][j]);
+				nbr = ft_atoi(&av[i][j]);
 				tmp = ft_create_content(nbr, &a->bottom);
 				if (a->top == NULL)
 					a->top = tmp;

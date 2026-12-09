@@ -8,7 +8,7 @@ static void	ft_check(long n, long sign)
 		ft_exit();
 }
 
-long	ft_atol(char *str)
+int	ft_atoi(char *str)
 {
 	long	rsl;
 	long	sign;
