@@ -1,10 +1,10 @@
 #include "push_swap.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	int index;
-	t_stack a;
-	t_stack b;
+	t_stack	a;
+	t_stack	b;
+	int		index;
 
 	a.top = NULL;
 	a.bottom = NULL;
@@ -13,14 +13,10 @@ int main(int ac, char **av)
 	if (ac > 1)
 	{
 		index = ft_parse(av);
-		if (index == 0)
-			{
-				printf("ERROR");
-				return (1);
-			}
-		ft_create_stack(index,av, &a);
+		ft_create_stack(index, av, &a);
 		ft_check_double(a.top);
 	}
 	else
-		printf("ERROR");
+		ft_exit();
+
 }

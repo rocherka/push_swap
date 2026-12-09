@@ -12,49 +12,63 @@ static int	ft_strcmp(char *s1, char *s2)
 	return (s1[i] - s2[i]);
 }
 
-int	ft_parse(char **av)
+static int	ft_check_flags(int *i, char **av)
 {
-	int	i;
-	int	j;
-	int	k;
-	int c;
+	int	index;
 
-	i = 1;
-	c = 0;
+	index = 0;
 	if (ft_strcmp(av[1], "--simple") == 0
 		|| ft_strcmp(av[1], "--medium") == 0
 		|| ft_strcmp(av[1], "--complex") == 0
 		|| ft_strcmp(av[1], "--adaptive") == 0)
-		i = 2;
-	k = i;
+		*i = 2;
+	index = *i;
+	return (index);
+}
+
+static void	ft_check_error(int *i, int *j, int *count, char **av)
+{
+	if (av[*i][*j] == ' ')
+		*j += 1;
+	else if (av[*i][*j] == '+' || av[*i][*j] == '-')
+	{
+		if (av[*i][*j + 1] < '0' || av[*i][*j + 1] > '9')
+			ft_exit();
+		else if (av[*i][*j - 1] >= '0' && av[*i][*j - 1] <= '9')
+			ft_exit();
+		*j += 1;
+	}
+	else if (av[*i][*j] < '0' || av[*i][*j] > '9')
+		ft_exit();
+	else
+	{
+		*count += 1;
+		*j += 1;
+	}
+}
+
+int	ft_parse(char **av)
+{
+	int	i;
+	int	j;
+	int	index;
+	int	count;
+
+	i = 1;
+	count = 0;
+	index = ft_check_flags(&i, av);
 	while (av[i])
 	{
 		j = 0;
 		if (av[i][j] == '\0')
-			return (0);
+			ft_exit();
 		while (av[i][j])
 		{
-			if (av[i][j] == ' ')
-				j++;
-			else if (av[i][j] == '+' || av[i][j] == '-')
-			{
-				if (av[i][j + 1] < '0' || av[i][j + 1] > '9')
-					return (0);
-				else if (av[i][j - 1] >= '0' && av[i][j - 1] <= '9')
-					return (0);
-				j++;
-			}
-			else if (av[i][j] < '0' || av[i][j] > '9')
-				return (0);
-			else
-			{
-				c++;
-				j++;
-			}
+			ft_check_error(&i, &j, &count, av);
 		}
-		if (c == 0)
-			return (0);
+		if (count == 0)
+			ft_exit();
 		i++;
 	}
-	return (k);
+	return (index);
 }

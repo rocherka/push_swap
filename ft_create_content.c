@@ -11,12 +11,10 @@ t_content	*ft_create_content(int nbr, t_content **bottom)
 	if (!*bottom)
 	{
 		new -> next = NULL;
-		new -> previous = NULL;
 	}
 	else
 	{
-		(*bottom) -> next = new;
-		new -> previous = (*bottom);
+		(*bottom)-> next = new;
 		new -> next = NULL;
 	}
 	(*bottom) = new;

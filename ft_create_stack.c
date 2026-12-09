@@ -1,10 +1,10 @@
 #include "push_swap.h"
 
-void ft_create_stack(int i, char **av, t_stack *a)
+void	ft_create_stack(int i, char **av, t_stack *a)
 {
-	int j;
-	int nbr;
-	t_content *tmp;
+	t_content	*tmp;
+	int			j;
+	int			nbr;
 
 	while (av[i])
 	{
@@ -15,7 +15,7 @@ void ft_create_stack(int i, char **av, t_stack *a)
 				j++;
 			else
 			{
-				nbr = ft_covert_nbr(&av[i][j]);
+				nbr = ft_atol(&av[i][j]);
 				tmp = ft_create_content(nbr, &a->bottom);
 				if (a->top == NULL)
 					a->top = tmp;
@@ -26,4 +26,3 @@ void ft_create_stack(int i, char **av, t_stack *a)
 		i++;
 	}
 }
-

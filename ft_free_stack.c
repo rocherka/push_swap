@@ -2,9 +2,9 @@
 
 void	ft_free_stack(t_content *stack)
 {
-	t_content *tmp;
+	t_content	*tmp;
 
-	while(stack)
+	while (stack)
 	{
 		tmp = stack->next;
 		free(stack);
