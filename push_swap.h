@@ -9,6 +9,7 @@
 typedef struct s_content
 {
 	struct s_content	*next;
+	int					rank;
 	int					nbr;
 }	t_content;
 
@@ -32,6 +33,6 @@ void		ft_swap(t_stack *stack);
 void		ft_rotate(t_stack *stack);
 void		ft_reverse_rotate(t_stack *stack);
 float		ft_count_dissorder(t_stack *stack);
-void		ft_selection_sort(t_stack *a, t_stack *b);
-
+int			ft_rank(t_content **s);
+void		ft_complex(t_content **a, t_content **b);
 #endif

@@ -1,0 +1,79 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_complex.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 18:31:52 by ilbouani          #+#    #+#             */
+/*   Updated: 2026/12/10 18:41:34 by ilbouani         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	ft_rank(t_content **s)
+{
+	t_content	*tmp;
+	t_content	*tmp2;
+	int			i;
+	int			max;
+
+	tmp = *s;
+	max = 0;
+	while (tmp)
+	{
+		i = 0;
+		tmp2 = *s;
+		while (tmp2)
+		{
+			if (tmp->nbr > tmp2->nbr)
+				i++;
+			tmp2 = tmp2->next;
+		}
+		tmp->rank = i;
+		if (i > max)
+			max = i;
+		tmp = tmp->next;
+	}
+	return (max);
+}
+
+static int	ft_bits(int max)
+{
+	int	bit;
+
+	bit = 0;
+	while ((max >> bit) != 0)
+		bit++;
+	return (bit);
+}
+
+void	ft_complex(t_content **a, t_content **b)
+{
+	int	max;
+	int	size;	
+	int	bit;
+	int	i;
+	int	x;
+
+	i = 0;
+	max = ft_rank(a);
+	size = max + 1;
+	bit = ft_bits(max);
+	while (i < bit)
+	{
+		x = 0;
+		while (x < size)
+		{
+			if ((((*a)->rank >> i) & 1) == 0)
+				pb (a, b);
+			else
+				ra(a);
+			x++;
+		}
+		while (*b)
+			pa(a, b);
+		i++;
+	}
+}
