@@ -2,7 +2,7 @@
 
 void	ft_push(t_stack *source, t_stack *dest)
 {
-	t_content *tmp;
+	t_content	*tmp;
 
 	tmp = source -> top;
 	source -> top = source -> top -> next;

@@ -2,7 +2,7 @@
 
 void	ft_rotate(t_stack *stack)
 {
-	t_content *tmp;
+	t_content	*tmp;
 
 	tmp = stack -> top;
 	stack -> top = stack -> top -> next;
