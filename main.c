@@ -108,13 +108,13 @@
 // 	t = b->top;
 // 	while (r || t)
 // 	{
-// 			printf ("\n%d --", r ->nbr);
 // 		if (r != NULL && r -> nbr == a->bottom->nbr)
 // 		{
+// 			printf ("\n%d --", r ->nbr);
 // 			printf ("\n^");
 // 			printf ("\n| bottom\n");
-// 		}
 // 			r = r -> next;
+// 		}
 // 		if (t != NULL)
 // 		{
 // 			printf ("-- %d\n", t ->nbr);

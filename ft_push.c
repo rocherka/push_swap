@@ -6,6 +6,8 @@ void	ft_push(t_stack *source, t_stack *dest)
 
 	tmp = source -> top;
 	source -> top = source -> top -> next;
+	if (!source -> top)
+		source -> bottom = NULL;
 	if (!dest -> top)
 	{
 		dest -> top = tmp;
@@ -17,4 +19,6 @@ void	ft_push(t_stack *source, t_stack *dest)
 		tmp -> next = dest -> top;
 		dest -> top = tmp;
 	}
+	if (!source -> bottom)
+		source -> bottom = source -> top;
 }
