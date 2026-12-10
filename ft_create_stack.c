@@ -19,7 +19,7 @@ void	ft_create_stack(int i, char **av, t_stack *a)
 				tmp = ft_create_content(nbr, &a->bottom);
 				if (a->top == NULL)
 					a->top = tmp;
-				while (av[i][j])
+				while (av[i][j] && av[i][j] != ' ')
 					j++;
 			}
 		}

@@ -32,4 +32,6 @@ void		ft_swap(t_stack *stack);
 void		ft_rotate(t_stack *stack);
 void		ft_reverse_rotate(t_stack *stack);
 float		ft_count_dissorder(t_stack *stack);
+void		ft_selection_sort(t_stack *a, t_stack *b);
+
 #endif

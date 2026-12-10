@@ -20,113 +20,124 @@
 // 		r = r -> next;
 // 	}
 // 	printf("-------------------------------------------\n");
-// 	ft_swap(a);
-// 	printf ("\n\nswap :");
-// 	r = a->top;
+	// ft_swap(a);
+	// printf ("\n\nswap :");
+	// r = a->top;
+	// while (r)
+	// {
+	// 	printf ("\n%d\n", r ->nbr);
+	// 	if (r -> nbr == a->top->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| top\n");
+	// 	}
+	// 	else if (r -> nbr == a->bottom->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| bottom\n");
+	// 	}
+	// 	r = r -> next;
+	// }
+	// printf("-------------------------------------------\n");
+	// ft_rotate(a);
+	// printf ("\n\nrotate :");
+	// r = a->top;
+	// while (r)
+	// {
+	// 	printf ("\n%d\n", r ->nbr);
+	// 	if (r -> nbr == a->top->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| top\n");
+	// 	}
+	// 	else if (r -> nbr == a->bottom->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| bottom\n");
+	// 	}
+	// 	r = r -> next;
+	// }
+	// printf("-------------------------------------------\n");
+	// ft_reverse_rotate(a);
+	// printf ("\n\nreverse rotate :");
+	// r = a->top;
+	// while (r)
+	// {
+	// 	printf ("\n%d\n", r ->nbr);
+	// 	if (r -> nbr == a->top->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| top\n");
+	// 	}
+	// 	else if (r -> nbr == a->bottom->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| bottom\n");
+	// 	}
+	// 	r = r -> next;
+	// }
+	// printf("-------------------------------------------\n");
+	// ft_push(a,b);
+	// printf("\npush to b :");
+	// r = a->top;
+	// t_content *t = b->top;
+	// while (r)
+	// {
+	// 	printf ("\n%d --", r ->nbr);
+	// 	if (t)
+	// 	{
+	// 		printf ("-- %d\n", t ->nbr);
+	// 		t = t -> next;
+	// 	}
+	// 	if (r -> nbr == a->top->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| top\n");
+	// 	}
+	// 	else if (r -> nbr == a->bottom->nbr)
+	// 	{
+	// 		printf ("\n^");
+	// 		printf ("\n| bottom\n");
+	// 	}
+	// 	r = r -> next;
+	// }
+	// printf("-------------------------------------------\n");
+	// ft_push(a,b);
+	// printf("\npush to b 2nd time :");
+	// r = a->top;
+	// t = b->top;
+	// while (r || t)
+	// {
+	// 	if (r != NULL && r -> nbr == a->bottom->nbr)
+	// 	{
+	// 		printf ("\n%d --", r ->nbr);
+	// 		printf ("\n^");
+	// 		printf ("\n| bottom\n");
+	// 		r = r -> next;
+	// 	}
+	// 	if (t != NULL)
+	// 	{
+	// 		printf ("-- %d\n", t ->nbr);
+	// 		t = t -> next;
+	// 	}
+	// 	if (r != NULL && r -> nbr == a->top->nbr)
+	// 	{
+	// 		printf ("^");
+	// 		printf ("\n| top\n");
+	// 	}
+	// }
+	// printf("\n-------------------------------------------\n");
+// }
+
+// void	test(t_stack *a, t_stack *b)
+// {
+// 	ft_selection_sort(a,b);
+// 	t_content *r= a->top;
 // 	while (r)
 // 	{
-// 		printf ("\n%d\n", r ->nbr);
-// 		if (r -> nbr == a->top->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| top\n");
-// 		}
-// 		else if (r -> nbr == a->bottom->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| bottom\n");
-// 		}
-// 		r = r -> next;
+// 		printf("|| %d ||", r->nbr);
+// 		r = r->next;
 // 	}
-// 	printf("-------------------------------------------\n");
-// 	ft_rotate(a);
-// 	printf ("\n\nrotate :");
-// 	r = a->top;
-// 	while (r)
-// 	{
-// 		printf ("\n%d\n", r ->nbr);
-// 		if (r -> nbr == a->top->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| top\n");
-// 		}
-// 		else if (r -> nbr == a->bottom->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| bottom\n");
-// 		}
-// 		r = r -> next;
-// 	}
-// 	printf("-------------------------------------------\n");
-// 	ft_reverse_rotate(a);
-// 	printf ("\n\nreverse rotate :");
-// 	r = a->top;
-// 	while (r)
-// 	{
-// 		printf ("\n%d\n", r ->nbr);
-// 		if (r -> nbr == a->top->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| top\n");
-// 		}
-// 		else if (r -> nbr == a->bottom->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| bottom\n");
-// 		}
-// 		r = r -> next;
-// 	}
-// 	printf("-------------------------------------------\n");
-// 	ft_push(a,b);
-// 	printf("\npush to b :");
-// 	r = a->top;
-// 	t_content *t = b->top;
-// 	while (r)
-// 	{
-// 		printf ("\n%d --", r ->nbr);
-// 		if (t)
-// 		{
-// 			printf ("-- %d\n", t ->nbr);
-// 			t = t -> next;
-// 		}
-// 		if (r -> nbr == a->top->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| top\n");
-// 		}
-// 		else if (r -> nbr == a->bottom->nbr)
-// 		{
-// 			printf ("\n^");
-// 			printf ("\n| bottom\n");
-// 		}
-// 		r = r -> next;
-// 	}
-// 	printf("-------------------------------------------\n");
-// 	ft_push(a,b);
-// 	printf("\npush to b 2nd time :");
-// 	r = a->top;
-// 	t = b->top;
-// 	while (r || t)
-// 	{
-// 		if (r != NULL && r -> nbr == a->bottom->nbr)
-// 		{
-// 			printf ("\n%d --", r ->nbr);
-// 			printf ("\n^");
-// 			printf ("\n| bottom\n");
-// 			r = r -> next;
-// 		}
-// 		if (t != NULL)
-// 		{
-// 			printf ("-- %d\n", t ->nbr);
-// 			t = t -> next;
-// 		}
-// 		if (r != NULL && r -> nbr == a->top->nbr)
-// 		{
-// 			printf ("^");
-// 			printf ("\n| top\n");
-// 		}
-// 	}
-// 	printf("\n-------------------------------------------\n");
 // }
 
 int	main(int ac, char **av)
@@ -150,7 +161,7 @@ int	main(int ac, char **av)
 	else
 		ft_exit();
 	printf ("%.2f", disorder);
-	if (a.top->next)
+	if (a.top->next && disorder > 0)
 	{
 		test(&a, &b);
 	}
