@@ -9,7 +9,6 @@
 typedef struct s_content
 {
 	struct s_content	*next;
-	int					rank;
 	int					nbr;
 }	t_content;
 
@@ -18,6 +17,22 @@ typedef struct s_stack
 	t_content	*top;
 	t_content	*bottom;
 }	t_stack;
+
+typedef struct s_ops
+{
+	int	pa;
+	int	pb;
+	int	sa;
+	int	sb;
+	int	ra;
+	int	rb;
+	int	rra;
+	int	rrb;
+	int	ss;
+	int	rr;
+	int	rrr;
+
+}	t_ops[1];
 
 int			main(int ac, char **av);
 
@@ -33,6 +48,11 @@ void		ft_swap(t_stack *stack);
 void		ft_rotate(t_stack *stack);
 void		ft_reverse_rotate(t_stack *stack);
 float		ft_count_dissorder(t_stack *stack);
-int			ft_rank(t_content **s);
-void		ft_complex(t_content **a, t_content **b);
+void		ft_selection_sort(t_stack *a, t_stack *b, t_ops ops);
+void		ft_pa(t_stack *a, t_stack *b, t_ops op);
+void		ft_pb(t_stack *a, t_stack *b, t_ops op);
+void		ft_ra(t_stack *a,t_ops op);
+void		ft_zero_ops(t_ops ops);
+void		ft_rra(t_stack *a,t_ops op);
+
 #endif

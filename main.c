@@ -129,16 +129,21 @@
 	// printf("\n-------------------------------------------\n");
 // }
 
-// void	test(t_stack *a, t_stack *b)
-// {
-// 	ft_selection_sort(a,b);
-// 	t_content *r= a->top;
-// 	while (r)
-// 	{
-// 		printf("|| %d ||", r->nbr);
-// 		r = r->next;
-// 	}
-// }
+void	test(t_stack *a, t_stack *b)
+{
+	t_ops ops;
+
+	ft_zero_ops(ops);
+	ft_selection_sort(a,b,ops);
+	t_content *r= a->top;
+	while (r)
+	{
+		printf("|| %d ||", r->nbr);
+		r = r->next;
+	}
+	int total = ops->pa + ops->pb+ ops->ra + ops->rb + ops->rr + ops->rra + ops->rrb + ops->rrr + ops->sa + ops->sb + ops->ss;
+	printf ("\ntotal ops are = %d \n", total);
+}
 
 int	main(int ac, char **av)
 {

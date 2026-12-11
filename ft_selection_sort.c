@@ -1,16 +1,33 @@
 #include "push_swap.h"
-
-static void	ft_rp(t_stack *a, t_stack *b, int min_index)
+static int	ft_check_size(int size, int min_index)
 {
-	while (min_index)
-	{
-		ft_rotate(a);
-		min_index --;
-	}
-	ft_push(a, b);
+	if (min_index > size / 2)
+		return (1);
+	else
+		return (0);
 }
 
-static int	ft_find_min(t_content *lst)
+static void	ft_backward(t_stack *a, t_stack *b, int moves, t_ops ops)
+{
+	while (moves)
+	{
+		ft_ra(a, ops);
+		moves --;
+	}
+	ft_pb(a, b, ops);
+}
+
+static void	ft_forward(t_stack *a, t_stack *b, int moves, t_ops ops)
+{
+	while (moves)
+	{
+		ft_rra(a, ops);
+		moves --;
+	}
+	ft_pb(a, b, ops);
+}
+
+static int	ft_find_min(t_content *lst, int *size)
 {
 	int	tmp;
 	int	index;
@@ -27,25 +44,31 @@ static int	ft_find_min(t_content *lst)
 			smallest = lst -> nbr;
 		}
 		tmp ++;
+		*size += 1;
 		lst = lst -> next;
 	}
 	return (index);
 }
 
-void	ft_selection_sort(t_stack *a, t_stack *b)
+void	ft_selection_sort(t_stack *a, t_stack *b, t_ops ops)
 {
 	t_content	*i;
 	int			min_index;
 	int			pb;
+	int			size;
 
 	i = a -> top;
 	pb = 0;
 	while (i)
 	{
-		min_index = ft_find_min(i);
-		if (min_index >= 0)
+		size = 0;
+		min_index = ft_find_min(i, &size);
+		if (ft_find_min >= 0)
 		{
-			ft_rp(a, b, min_index);
+			if(ft_check_size(size, min_index))
+				ft_forward(a, b, (size - min_index), ops);
+			else 
+				ft_backward(a,b, min_index, ops);
 			pb++;
 			i = a->top;
 		}
@@ -54,7 +77,7 @@ void	ft_selection_sort(t_stack *a, t_stack *b)
 	}
 	while (pb)
 	{
-		ft_push(b, a);
+		ft_pa(a, b, ops);
 		pb--;
 	}
 }
