@@ -9,6 +9,7 @@
 typedef struct s_content
 {
 	struct s_content	*next;
+	int					rank;
 	int					nbr;
 }	t_content;
 
@@ -54,5 +55,6 @@ void		ft_pb(t_stack *a, t_stack *b, t_ops op);
 void		ft_ra(t_stack *a,t_ops op);
 void		ft_zero_ops(t_ops ops);
 void		ft_rra(t_stack *a,t_ops op);
-
+void		ft_complex(t_stack *a, t_stack *b);
+int			ft_rank(t_stack *s);
 #endif
