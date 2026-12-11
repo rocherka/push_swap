@@ -134,7 +134,7 @@ void	test(t_stack *a, t_stack *b)
 	t_ops ops;
 
 	ft_zero_ops(ops);
-	ft_selection_sort(a,b,ops);
+	ft_complex(a,b, ops);
 	t_content *r= a->top;
 	while (r)
 	{
