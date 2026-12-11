@@ -49,7 +49,7 @@ void		ft_swap(t_stack *stack);
 void		ft_rotate(t_stack *stack);
 void		ft_reverse_rotate(t_stack *stack);
 float		ft_count_dissorder(t_stack *stack);
-void		ft_selection_sort(t_stack *a, t_stack *b, t_ops ops);
+void		ft_simple(t_stack *a, t_stack *b, t_ops ops);
 void		ft_pa(t_stack *a, t_stack *b, t_ops op);
 void		ft_pb(t_stack *a, t_stack *b, t_ops op);
 void		ft_ra(t_stack *a,t_ops op);

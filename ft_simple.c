@@ -50,7 +50,7 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-void	ft_selection_sort(t_stack *a, t_stack *b, t_ops ops)
+void	ft_simple(t_stack *a, t_stack *b, t_ops ops)
 {
 	t_content	*i;
 	int			min_index;
@@ -63,7 +63,7 @@ void	ft_selection_sort(t_stack *a, t_stack *b, t_ops ops)
 	{
 		size = 0;
 		min_index = ft_find_min(i, &size);
-		if (ft_find_min >= 0)
+		if (min_index >= 0)
 		{
 			if(ft_check_size(size, min_index))
 				ft_forward(a, b, (size - min_index), ops);
