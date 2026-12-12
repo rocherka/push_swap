@@ -129,12 +129,18 @@
 	// printf("\n-------------------------------------------\n");
 // }
 
-void	test(t_stack *a, t_stack *b)
+void	test(t_stack *a, t_stack *b, float disorder)
 {
 	t_ops ops;
 
 	ft_zero_ops(ops);
-	ft_complex(a,b, ops);
+	// if (disorder < 0.2)
+	// 	ft_simple(a, b, ops);
+	// else if (disorder >= 0.2 && disorder < 0.5)
+	// 	ft_medium(a, b, ops);
+	// else if (disorder >= 0.5)
+	// 	ft_complex(a, b, ops);
+	ft_medium(a, b, ops);
 	t_content *r= a->top;
 	while (r)
 	{
@@ -165,10 +171,10 @@ int	main(int ac, char **av)
 	}
 	else
 		ft_exit();
-	printf ("%.2f", disorder);
 	if (a.top->next && disorder > 0)
 	{
-		test(&a, &b);
+		test(&a, &b, disorder);
 	}
+	printf ("disorder = %.2f", disorder);
 	return (0);
 }

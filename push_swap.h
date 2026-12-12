@@ -64,5 +64,6 @@ void		ft_rb(t_stack *b, t_ops ops);
 void		ft_rr(t_stack *a, t_stack *b, t_ops ops);
 void		ft_rrb(t_stack *b,t_ops op);
 void		ft_rrr(t_stack *a, t_stack *b, t_ops op);
+void		ft_medium(t_stack *a, t_stack *b, t_ops ops);
 
 #endif
