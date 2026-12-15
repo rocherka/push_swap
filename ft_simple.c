@@ -1,31 +1,4 @@
 #include "push_swap.h"
-static int	ft_check_size(int size, int min_index)
-{
-	if (min_index > size / 2)
-		return (1);
-	else
-		return (0);
-}
-
-static void	ft_backward(t_stack *a, t_stack *b, int moves, t_ops ops)
-{
-	while (moves)
-	{
-		ft_ra(a, ops);
-		moves --;
-	}
-	ft_pb(a, b, ops);
-}
-
-static void	ft_forward(t_stack *a, t_stack *b, int moves, t_ops ops)
-{
-	while (moves)
-	{
-		ft_rra(a, ops);
-		moves --;
-	}
-	ft_pb(a, b, ops);
-}
 
 static int	ft_find_min(t_content *lst, int *size)
 {
@@ -50,34 +23,47 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-void	ft_simple(t_stack *a, t_stack *b, t_ops ops)
+void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
-	t_content	*i;
+	t_content	*tmp;
 	int			min_index;
-	int			pb;
 	int			size;
 
-	i = a -> top;
-	pb = 0;
-	while (i)
+	tmp = a -> top;
+	while (tmp && ft_count_disorder(a))
 	{
 		size = 0;
-		min_index = ft_find_min(i, &size);
-		if (min_index >= 0)
+		min_index = ft_find_min(tmp, &size);
+		if (min_index == 1)
 		{
-			if(ft_check_size(size, min_index))
-				ft_forward(a, b, (size - min_index), ops);
-			else 
-				ft_backward(a,b, min_index, ops);
-			pb++;
-			i = a->top;
+			ft_sa(a, ops, flags);
+			tmp = a->top;
+		}
+		else if (min_index >= 0)
+		{
+			if (min_index > size / 2)
+				{
+					min_index = size - min_index;
+					while (min_index)
+					{
+						ft_ra(a, ops, flags);
+						min_index --;
+					}
+				}
+			else
+				{
+					while (min_index)
+					{
+						ft_rra(a, ops, flags);
+						min_index --;
+					}
+				}
+			ft_pb(a, b, ops, flags);
+			tmp = a->top;
 		}
 		else
-			i = i -> next;
+			tmp = tmp -> next;
 	}
-	while (pb)
-	{
-		ft_pa(a, b, ops);
-		pb--;
-	}
+	while (b -> top)
+		ft_pa(a, b, ops, flags);
 }

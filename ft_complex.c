@@ -49,7 +49,7 @@ static int	ft_bits(int max)
 	return (bit);
 }
 
-void	ft_complex(t_stack *a, t_stack *b, t_ops ops)
+void	ft_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
 	int	max;
 	int	size;	
@@ -67,13 +67,13 @@ void	ft_complex(t_stack *a, t_stack *b, t_ops ops)
 		while (x < size)
 		{
 			if (((a->top->rank >> i) & 1) == 0)
-				ft_pb (a, b, ops);
+				ft_pb (a, b, ops, flags);
 			else
-				ft_ra (a, ops);
+				ft_ra (a, ops, flags);
 			x++;
 		}
 		while (b->top)
-			ft_pa (a, b, ops);
+			ft_pa (a, b, ops, flags);
 		i++;
 	}
 }

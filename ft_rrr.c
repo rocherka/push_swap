@@ -1,9 +1,12 @@
 #include "push_swap.h"
 
-void    ft_rrr(t_stack *a, t_stack *b, t_ops op)
+void    ft_rrr(t_stack *a, t_stack *b, t_ops op, t_flags flags)
 {
     ft_reverse_rotate(a);
     ft_reverse_rotate(b);
-    write (1, "rrr\n", 4);
+    if (flags -> bench && (flags->adaptive || flags->complex || flags->medium || flags->simple))
+        write (1, "rrr\n", 4);
+    else if (!flags -> bench)
+        write (1, "rrr\n", 4);
     op->rrr += 1;
 }

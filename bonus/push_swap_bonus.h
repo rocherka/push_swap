@@ -63,7 +63,7 @@ void		ft_push_bonus(t_stack *source, t_stack *dest);
 void		ft_swap_bonus(t_stack *stack);
 void		ft_rotate_bonus(t_stack *stack);
 void		ft_reverse_rotate_bonus(t_stack *stack);
-float		ft_count_dissorder_bonus(t_stack *stack);
+float		ft_count_disorder_bonus(t_stack *stack);
 void		ft_pa_bonus(t_stack *a, t_stack *b);
 void		ft_pb_bonus(t_stack *a, t_stack *b);
 void		ft_ra_bonus(t_stack *a);
@@ -72,6 +72,5 @@ void		ft_complex_bonus(t_stack *a, t_stack *b);
 int			ft_rank_bonus(t_stack *s);
 void		ft_excute_instr_bonus(char *line, t_stack *a, t_stack *b);
 int			ft_strcmp_bonus(char *s1, char *s2);
-float		ft_count_dissorder_bonus(t_stack *stack);
 
 #endif

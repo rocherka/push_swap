@@ -6,7 +6,7 @@ static void	ft_print_disorder(float disorder)
 
 	percentage = (int)(disorder * 10000);
 
-	printf("[bench] disorder:  %d.%02d%%\n", percentage / 100, percentage % 100);
+	printf("[bench] disorder:  %.d.%d%d%%\n", percentage / 100, (percentage / 10) % 10, percentage % 10);
 }
 static void	ft_print_strategy(char *str)
 {
@@ -32,7 +32,9 @@ void	ft_bench(t_flags flags, float disorder, t_ops ops)
 	if (flags -> bench)
 	{
 		ft_print_disorder(disorder);
-		if (flags -> adaptive)
+		if (disorder == 0)
+			ft_print_strategy("None / Sorted input");
+		else if (flags -> adaptive)
 		{
 			if (flags -> simple)
 				ft_print_strategy("Adaptive / O(n²)");
@@ -47,7 +49,6 @@ void	ft_bench(t_flags flags, float disorder, t_ops ops)
 		// 	ft_print_strategy("Medium / O(n√n)");
 		else if (flags -> complex)
 			ft_print_strategy("Complex / O(n log n)");
-
 		ft_ops_details(ops);
 	}
 }

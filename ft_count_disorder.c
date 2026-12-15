@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-float	ft_count_dissorder(t_stack *stack)
+float	ft_count_disorder(t_stack *stack)
 {
 	t_content	*list;
 	t_content	*forward;

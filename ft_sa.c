@@ -1,8 +1,12 @@
 #include "push_swap.h"
 
-void    ft_sa(t_stack *a, t_ops ops)
+void    ft_sa(t_stack *a, t_ops ops, t_flags flags)
 {
     ft_swap(a);
-    write(1, "sa\n", 3);
+    if (flags -> bench && (flags->adaptive || flags->complex || flags->medium || flags->simple))
+        write(1, "sa\n", 3);
+    else if (!flags -> bench)
+        write(1, "sa\n", 3);
+    
     ops->sa += 1;
 }

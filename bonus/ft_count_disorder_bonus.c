@@ -12,7 +12,7 @@
 
 #include "push_swap_bonus.h"
 
-float	ft_count_dissorder_bonus(t_stack *stack)
+float	ft_count_disorder_bonus(t_stack *stack)
 {
 	t_content	*list;
 	t_content	*forward;
