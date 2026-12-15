@@ -35,6 +35,15 @@ typedef struct s_ops
 
 }	t_ops[1];
 
+typedef struct s_flags
+{
+	int simple;
+	int	medium;
+	int	complex;
+	int	adaptive;
+	int bench;
+}	t_flags[1];
+
 int			main(int ac, char **av);
 
 int			ft_parse(char **av);
@@ -65,5 +74,11 @@ void		ft_rr(t_stack *a, t_stack *b, t_ops ops);
 void		ft_rrb(t_stack *b,t_ops op);
 void		ft_rrr(t_stack *a, t_stack *b, t_ops op);
 void		ft_medium(t_stack *a, t_stack *b, t_ops ops);
+int			ft_strcmp(char *s1, char *s2);
+void		ft_zero_flags(t_flags flags);
+void		ft_flags_id(char **av, t_flags flags);
+void		ft_adaptive(t_stack *a, t_stack *b, t_ops ops, float disorder);
+void		push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags);
+void		ft_bench(t_flags flags, float disorder, t_ops ops);
 
 #endif

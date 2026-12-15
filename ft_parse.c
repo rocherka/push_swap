@@ -1,28 +1,26 @@
 #include "push_swap.h"
 
-static int	ft_strcmp(char *s1, char *s2)
-{
-	int	i;
-
-	i = 0;
-	while (s1[i] && s2[i] && s1[i] == s2[i])
-	{
-		i++;
-	}
-	return (s1[i] - s2[i]);
-}
-
-static int	ft_check_flags(int *i, char **av)
+static int	ft_check_flags(char **av)
 {
 	int	index;
+	int i;
 
-	index = 0;
-	if (ft_strcmp(av[1], "--simple") == 0
-		|| ft_strcmp(av[1], "--medium") == 0
-		|| ft_strcmp(av[1], "--complex") == 0
-		|| ft_strcmp(av[1], "--adaptive") == 0)
-		*i = 2;
-	index = *i;
+	i = 1;
+	index = i;
+	while (av[i] && i <= 2)
+	{
+		if (ft_strcmp(av[i], "--simple") == 0
+			|| ft_strcmp(av[i], "--medium") == 0
+			|| ft_strcmp(av[i], "--complex") == 0
+			|| ft_strcmp(av[i], "--adaptive") == 0
+			|| ft_strcmp(av[i], "--bench") == 0)
+			{
+				i++;
+				index = i;
+			}
+		else
+			return (index);
+	}
 	return (index);
 }
 
@@ -54,9 +52,9 @@ int	ft_parse(char **av)
 	int	index;
 	int	count;
 
-	i = 1;
 	count = 0;
-	index = ft_check_flags(&i, av);
+	index = ft_check_flags(av);
+	i = index;
 	while (av[i])
 	{
 		j = 0;
