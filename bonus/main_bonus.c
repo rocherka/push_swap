@@ -40,7 +40,7 @@ int	main(int ac, char **av)
 		free(line);
 		line = get_next_line_bonus(0);
 	}
-	if (ft_count_disorder_bonus(&a) == 0 && b.top == NULL)
+	if (ft_count_dissorder_bonus(&a) == 0 && b.top == NULL)
 		write (1, "OK\n", 3);
 	else
 		write (1, "KO\n", 3);
