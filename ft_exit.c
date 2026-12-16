@@ -2,6 +2,6 @@
 
 void	ft_exit(void)
 {
-	write(2, "ERROR", 5);
+	write(2, "ERROR\n", 6);
 	exit(1);
 }

@@ -60,7 +60,7 @@ int			ft_atoi(char *str);
 void		push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags);
 
 void		ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
-//void		ft_medium(t_stack *a, t_stack *b, t_ops ops);
+void	ft_medium(t_stack *a, t_stack *b,t_ops ops, t_flags flags);
 void		ft_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
 
 int			ft_rank(t_stack *s);

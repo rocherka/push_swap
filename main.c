@@ -45,3 +45,6 @@ int	main(int ac, char **av)
 		ft_exit();
 	return (0);
 }
+
+// sort three and sort five 
+// sqrt function 
