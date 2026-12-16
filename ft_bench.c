@@ -39,7 +39,7 @@ void	ft_bench(t_flags flags, float disorder, t_ops ops)
 			if (flags -> simple)
 				ft_print_strategy("Adaptive / O(n²)");
 			// else if (flags -> medium)
-			// 	ft_print_strategy("Adaptive / O(n√n)");
+				// 	ft_print_strategy("Adaptive / O(n√n)");
 			else if (flags -> complex)
 				ft_print_strategy("Adaptive / O(n log n)");
 		}

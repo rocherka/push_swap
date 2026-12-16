@@ -13,7 +13,7 @@ void	push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags)
 		ft_complex(a, b, ops, flags);
 	else
 	{
-		flags -> adaptive = 1;
+		flags -> adaptive += 1;
 		if (disorder < 0.2)
 		{
 			flags -> simple = 1;
