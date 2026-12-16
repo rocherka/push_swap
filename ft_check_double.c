@@ -1,27 +1,27 @@
 #include "push_swap.h"
 
-void	ft_check_double(t_content *c1)
+void	ft_check_double(t_stack *stack)
 {
-	t_content	*c2;
-	t_content	*tmp;
+	t_content	*tmp1;
+	t_content	*tmp2;
 	int			nbr1;
 	int			nbr2;
 
-	tmp = c1;
-	while (c1)
+	tmp1 = stack -> top;
+	while (tmp1)
 	{
-		nbr1 = c1->nbr;
-		c2 = c1->next;
-		while (c2)
+		nbr1 = tmp1->nbr;
+		tmp2 = tmp1->next;
+		while (tmp2)
 		{
-			nbr2 = c2->nbr;
+			nbr2 = tmp2->nbr;
 			if (nbr1 == nbr2)
 			{
-				ft_free_stack(tmp);
+				ft_free_stack(stack);
 				ft_exit();
 			}
-			c2 = c2->next;
+			tmp2 = tmp2->next;
 		}
-		c1 = c1->next;
+		tmp1 = tmp1->next;
 	}
 }

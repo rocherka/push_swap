@@ -3,7 +3,7 @@
 static int	ft_check_flags(char **av)
 {
 	int	index;
-	int i;
+	int	i;
 
 	i = 1;
 	index = i;
@@ -14,10 +14,10 @@ static int	ft_check_flags(char **av)
 			|| ft_strcmp(av[i], "--complex") == 0
 			|| ft_strcmp(av[i], "--adaptive") == 0
 			|| ft_strcmp(av[i], "--bench") == 0)
-			{
-				i++;
-				index = i;
-			}
+		{
+			i++;
+			index = i;
+		}
 		else
 			return (index);
 	}

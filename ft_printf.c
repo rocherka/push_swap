@@ -13,16 +13,17 @@
 #include "push_swap.h"
 
 static int	ft_putstr(char *str);
-static int 		ft_decimal(int nb);
+static int	ft_decimal(int nb);
 static int	ft_putchar(char c);
 
 static int	ft_putchar(char c)
 {
 	return (write (2, &c, 1));
 }
-static int		ft_conve(char id, va_list all)
+
+static int	ft_conve(char id, va_list all)
 {
-	int		count;
+	int	count;
 
 	count = 0;
 	if (id == 's')
@@ -36,7 +37,7 @@ static int		ft_conve(char id, va_list all)
 	return (count);
 }
 
-static int 		ft_decimal(int nb)
+static int	ft_decimal(int nb)
 {
 	char	c;
 	long	n;
@@ -52,18 +53,18 @@ static int 		ft_decimal(int nb)
 		count++;
 	}
 	if (n > 9)
-	{//do we need to check the return value really for recursion
+	{
 		ft_decimal(n / 10);
 		count++;
 	}
 	c = n % 10 + 48;
-	if (write (2, &c, 1) == -1) 
+	if (write (2, &c, 1) == -1)
 		return (-1);
-		count++;
+	count++;
 	return (count);
 }
 
-static int 	ft_putstr(char *str)
+static int	ft_putstr(char *str)
 {
 	int	i;
 

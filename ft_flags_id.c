@@ -1,7 +1,8 @@
 #include "push_swap.h"
 
 void	ft_flags_id(char **av, t_flags flags)
-{	int i;
+{
+	int	i;
 
 	i = 1;
 	while (av[i] && i <= 2)
@@ -18,7 +19,8 @@ void	ft_flags_id(char **av, t_flags flags)
 			flags -> bench += 1;
 		i++;
 	}
-	if (flags -> simple + flags -> medium + flags -> complex + flags -> adaptive > 1)
+	if (flags -> simple + flags -> medium
+		+ flags -> complex + flags -> adaptive > 1)
 		ft_exit();
 	if (flags -> bench > 1)
 		ft_exit();

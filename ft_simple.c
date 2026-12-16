@@ -3,8 +3,8 @@
 static int	ft_find_min(t_content *lst, int *size)
 {
 	int	tmp;
-	int	index;
 	int	smallest;
+	int index;
 
 	tmp = 0;
 	index = 0;
@@ -13,7 +13,7 @@ static int	ft_find_min(t_content *lst, int *size)
 	{
 		if (smallest > lst -> nbr)
 		{
-			index = tmp;
+			index = *size - 1;
 			smallest = lst -> nbr;
 		}
 		tmp ++;
@@ -23,47 +23,29 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
-	t_content	*tmp;
-	int			min_index;
-	int			size;
+    int size;
+    int index;
 
-	tmp = a -> top;
-	while (tmp && ft_count_disorder(a))
-	{
-		size = 0;
-		min_index = ft_find_min(tmp, &size);
-		if (min_index == 1)
+    while (a->top)
+    {
+		size = 1;
+        index = ft_find_min(a->top, &size);
+        if (index > size / 2)
+        {
+            index = size - index;
+            while (index--)
+                ft_rra(a, ops, flags);
+        }
+        else
 		{
-			ft_sa(a, ops, flags);
-			tmp = a->top;
+			while (index--)
+			ft_ra(a, ops, flags);
 		}
-		else if (min_index >= 0)
-		{
-			if (min_index > size / 2)
-				{
-					min_index = size - min_index;
-					while (min_index)
-					{
-						ft_ra(a, ops, flags);
-						min_index --;
-					}
-				}
-			else
-				{
-					while (min_index)
-					{
-						ft_rra(a, ops, flags);
-						min_index --;
-					}
-				}
-			ft_pb(a, b, ops, flags);
-			tmp = a->top;
-		}
-		else
-			tmp = tmp -> next;
-	}
-	while (b -> top)
-		ft_pa(a, b, ops, flags);
+		ft_pb(a, b, ops, flags);
+    }
+    while (b->top)
+        ft_pa(a, b, ops, flags);
 }
+
