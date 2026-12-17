@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:35:08 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/17 14:35:26 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:10:27 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,12 @@ static int	ft_squrt(int size)
 		i++;
 	return (i);
 }
-static int find_max(t_stack *b, int *i)
+
+static int	find_max(t_stack *b, int *i)
 {
-	t_content *tmp;
-	t_content *tmp2;
-	int	max;
+	t_content	*tmp;
+	t_content	*tmp2;
+	int			max;
 
 	*i = 0;
 	max = 0;
@@ -44,7 +45,7 @@ static int find_max(t_stack *b, int *i)
 	return (*i);
 }
 
-static int ft_way(int size, int i)
+static int	ft_way(int size, int i)
 {
 	if (size / 2 > i)
 		return (1);
@@ -52,10 +53,10 @@ static int ft_way(int size, int i)
 		return (0);
 }
 
-static void	ft_help_pa (t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_help_pa(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
-	int		i;
-	int		size;
+	int			i;
+	int			size;
 	static int	x;
 
 	size = ft_rank(b) + 1;
@@ -77,7 +78,7 @@ static void	ft_help_pa (t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	x--;
 }
 
-void	ft_medium(t_stack *a, t_stack *b,t_ops ops, t_flags flags)
+void	ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
 	int	size;
 	int	chunks;
@@ -90,7 +91,7 @@ void	ft_medium(t_stack *a, t_stack *b,t_ops ops, t_flags flags)
 	y = chunks;
 	while (i < size)
 	{
-	if (a->top->rank < y)
+		if (a->top->rank < y)
 		{
 			ft_pb(a, b, ops, flags);
 			i++;
@@ -99,7 +100,7 @@ void	ft_medium(t_stack *a, t_stack *b,t_ops ops, t_flags flags)
 			ft_ra (a, ops, flags);
 		if (i >= y)
 			y += chunks;
-	}	
+	}
 	while (b->top)
 		ft_help_pa(a, b, ops, flags);
 }
