@@ -55,25 +55,19 @@ static int	ft_find_min(t_content *lst, int *size)
 
 void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
-	t_content	*i;
-	int			min_index;
-	int			pb;
-	int			size;
+	int	min_index;
+	int	size;
 
-	i = a -> top;
-	pb = 0;
-	while (i)
+	while (a -> top)
 	{
 		size = 0;
-		min_index = ft_find_min(i, &size);
+		min_index = ft_find_min(a->top, &size);
 		if (min_index > size / 2)
 			ft_forward(a, (size - min_index), ops, flags);
 		else
 			ft_backward(a, min_index, ops, flags);
 		ft_pb(a, b, ops, flags);
-		pb++;
-		i = a->top;
 	}
-	while (pb--)
+	while (b -> top)
 		ft_pa(a, b, ops, flags);
 }
