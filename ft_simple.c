@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:22:07 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/17 17:36:30 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:52:02 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-void	ft_true_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_true_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
 	int	min_index;
 	int	size;
