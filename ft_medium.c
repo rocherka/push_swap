@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:35:08 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/17 15:10:27 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:34:41 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,14 +45,6 @@ static int	find_max(t_stack *b, int *i)
 	return (*i);
 }
 
-static int	ft_way(int size, int i)
-{
-	if (size / 2 > i)
-		return (1);
-	else
-		return (0);
-}
-
 static void	ft_help_pa(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
 	int			i;
@@ -63,7 +55,7 @@ static void	ft_help_pa(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	if (x == 0)
 		x = size;
 	find_max(b, &i);
-	if (ft_way(x, i))
+	if (x / 2 > i)
 	{
 		while (i-- > 0)
 			ft_rb(b, ops, flags);
@@ -78,7 +70,7 @@ static void	ft_help_pa(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	x--;
 }
 
-void	ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_true_medium_(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
 	int	size;
 	int	chunks;
@@ -89,6 +81,8 @@ void	ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	size = ft_rank(a) + 1;
 	chunks = ft_squrt(size);
 	y = chunks;
+	if (size <= 5)
+		ft_optimized(a, b, ops, flags);
 	while (i < size)
 	{
 		if (a->top->rank < y)
@@ -103,4 +97,15 @@ void	ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	}
 	while (b->top)
 		ft_help_pa(a, b, ops, flags);
+}
+
+void	ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+{
+	int	size;
+
+	size = ft_rank(a) + 1;
+	if (size <= 5)
+		ft_optimized(a, b, ops, flags);
+	else
+		ft_true_medium_(a, b, ops, flags);
 }

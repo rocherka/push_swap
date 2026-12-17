@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:21:19 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/17 14:43:24 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:35:58 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_reverse_rotate(t_stack *stack)
 
 	tmp = stack -> top;
 	if (tmp -> next == NULL)
-		return; 
+		return ;
 	while (tmp -> next -> next)
 		tmp = tmp -> next;
 	before_b = tmp;

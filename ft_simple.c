@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:22:07 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/17 10:22:08 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:36:30 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ static int	ft_find_min(t_content *lst, int *size)
 	tmp = 0;
 	index = 0;
 	smallest = lst -> nbr;
+	*size = 0;
 	while (lst)
 	{
 		if (smallest > lst -> nbr)
@@ -53,14 +54,14 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_true_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 {
 	int	min_index;
 	int	size;
 
+	size = 0;
 	while (a -> top)
 	{
-		size = 0;
 		min_index = ft_find_min(a->top, &size);
 		if (min_index > size / 2)
 			ft_forward(a, (size - min_index), ops, flags);
@@ -70,4 +71,15 @@ void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	}
 	while (b -> top)
 		ft_pa(a, b, ops, flags);
+}
+
+void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+{
+	int	size;
+
+	ft_find_min(a->top, &size);
+	if (size <= 5)
+		ft_optimized(a, b, ops, flags);
+	else
+		ft_true_simple(a, b, ops, flags);
 }
