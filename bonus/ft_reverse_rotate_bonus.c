@@ -18,6 +18,8 @@ void	ft_reverse_rotate_bonus(t_stack *stack)
 	t_content	*before_b;
 
 	tmp = stack -> top;
+	if (tmp == NULL || tmp->next == NULL)//added this
+		return;
 	while (tmp -> next -> next)
 		tmp = tmp -> next;
 	before_b = tmp;

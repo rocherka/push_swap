@@ -42,6 +42,8 @@ void	ft_excute_instr_bonus(char *line, t_stack *a, t_stack *b)
 		ft_rrb_bonus (b);
 	else if (!ft_strcmp_bonus(line, "rrr\n"))
 		ft_rrr_bonus (a, b);
+	else if (!ft_strcmp_bonus(line, "rb\n"))
+		ft_rb_bonus (b);
 	else
 		ft_error_free(line, a->top, b->top);
 }

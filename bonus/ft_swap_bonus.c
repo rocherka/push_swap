@@ -17,6 +17,8 @@ void	ft_swap_bonus(t_stack *stack)
 	t_content	*tmp;
 
 	tmp = stack -> top;
+	if (tmp == NULL || tmp -> next == NULL)//added
+		return ;
 	stack -> top = stack -> top -> next;
 	tmp -> next = stack -> top -> next;
 	stack -> top -> next = tmp;

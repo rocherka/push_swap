@@ -17,6 +17,8 @@ void	ft_rotate_bonus(t_stack *stack)
 	t_content	*tmp;
 
 	tmp = stack -> top;
+	if (tmp == NULL || tmp->next == NULL)//added
+		return;
 	stack -> top = stack -> top -> next;
 	stack -> bottom -> next = tmp;
 	stack -> bottom = tmp;
