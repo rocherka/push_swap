@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:22:32 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/17 17:40:16 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:16:29 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,3 @@ int	main(int ac, char **av)
 		ft_exit();
 	return (0);
 }
-// sqrt function 
-// medium less lines
-// remove spaces from atoi
