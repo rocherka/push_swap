@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:05:17 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:20 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:38:12 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ void	ft_reverse_rotate_bonus(t_stack *stack)
 	t_content	*before_b;
 
 	tmp = stack -> top;
-	if (tmp == NULL || tmp->next == NULL)//added this
-		return;
+	if (tmp == NULL || tmp->next == NULL)
+		return ;
 	while (tmp -> next -> next)
 		tmp = tmp -> next;
 	before_b = tmp;

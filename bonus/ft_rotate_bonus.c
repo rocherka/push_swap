@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:05:29 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:31 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:38:33 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ void	ft_rotate_bonus(t_stack *stack)
 	t_content	*tmp;
 
 	tmp = stack -> top;
-	if (tmp == NULL || tmp->next == NULL)//added
-		return;
+	if (tmp == NULL || tmp->next == NULL)
+		return ;
 	stack -> top = stack -> top -> next;
 	stack -> bottom -> next = tmp;
 	stack -> bottom = tmp;

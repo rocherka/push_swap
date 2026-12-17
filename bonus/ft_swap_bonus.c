@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:06:44 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/13 16:06:45 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:37:47 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_swap_bonus(t_stack *stack)
 	t_content	*tmp;
 
 	tmp = stack -> top;
-	if (tmp == NULL || tmp -> next == NULL)//added
+	if (tmp == NULL || tmp -> next == NULL)
 		return ;
 	stack -> top = stack -> top -> next;
 	tmp -> next = stack -> top -> next;
