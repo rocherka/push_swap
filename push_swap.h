@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 10:22:41 by rocherka          #+#    #+#             */
+/*   Updated: 2026/12/17 10:22:42 by rocherka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -60,7 +72,7 @@ int			ft_atoi(char *str);
 void		push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags);
 
 void		ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
-void	ft_medium(t_stack *a, t_stack *b,t_ops ops, t_flags flags);
+void		ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
 void		ft_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
 
 int			ft_rank(t_stack *s);

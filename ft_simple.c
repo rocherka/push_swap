@@ -1,12 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_simple.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 10:22:07 by rocherka          #+#    #+#             */
+/*   Updated: 2026/12/17 10:22:08 by rocherka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-static int	ft_check_size(int size, int min_index)
-{
-	if (min_index > size / 2)
-		return (1);
-	else
-		return (0);
-}
+#include "push_swap.h"
 
 static void	ft_backward(t_stack *a, int moves, t_ops ops, t_flags flags)
 {
@@ -62,7 +66,7 @@ void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	{
 		size = 0;
 		min_index = ft_find_min(i, &size);
-		if (ft_check_size(size, min_index))
+		if (min_index > size / 2)
 			ft_forward(a, (size - min_index), ops, flags);
 		else
 			ft_backward(a, min_index, ops, flags);

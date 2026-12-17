@@ -1,0 +1,16 @@
+{
+  "sourceFile": "push_swap.h",
+  "updatedAt": 1797503053416,
+  "cases": [
+    {
+      "id": "custom-1",
+      "label": "Custom 1",
+      "kind": "custom",
+      "order": 0,
+      "inputFile": "custom-1.in",
+      "expectedFile": "custom-1.out",
+      "createdAt": 1797503053416,
+      "updatedAt": 1797503053416
+    }
+  ]
+}
