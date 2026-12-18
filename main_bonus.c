@@ -6,11 +6,19 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:07:55 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/14 17:24:28 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:34:59 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
+
+static void	ft_set_to_null(t_stack *a, t_stack *b)
+{
+	a->top = NULL;
+	a->bottom = NULL;
+	b->top = NULL;
+	b->bottom = NULL;
+}
 
 static void	ft_helper(char **av, t_stack *a)
 {
@@ -25,10 +33,7 @@ int	main(int ac, char **av)
 	t_stack		b;
 	char		*line;
 
-	a.top = NULL;
-	a.bottom = NULL;
-	b.top = NULL;
-	b.bottom = NULL;
+	ft_set_to_null(&a, &b);
 	if (ac > 1)
 		ft_helper(av, &a);
 	else

@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 20:41:51 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/14 18:07:16 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:43:31 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 static void	ft_error_free(char *line, t_content *a, t_content *b)
 {
 	free(line);
-	free(a);
-	free(b);
+	ft_free_stack_bonus(a);
+	ft_free_stack_bonus(b);
 	ft_exit_bonus();
 }
 
