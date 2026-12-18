@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:22:37 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/17 17:36:57 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:15:32 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ void	push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags)
 	t_ops	ops;
 
 	ft_zero_ops(ops);
+	if (!disorder)
+		ft_free_stack(a);
 	if (flags -> simple && disorder)
 		ft_simple(a, b, ops, flags);
 	else if (flags -> medium && disorder)

@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:52 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/17 17:30:15 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/18 09:59:31 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,5 @@ void	ft_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 		ft_optimized(a, b, ops, flags);
 	else
 		ft_true_complex(a, b, ops, flags);
+	ft_free_stack(a);
 }
