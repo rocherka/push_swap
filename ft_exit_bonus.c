@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:03:29 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/13 16:03:31 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:21:07 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,6 @@
 
 void	ft_exit_bonus(void)
 {
-	write(2, "ERROR\n", 6);
+	write(2, "Error\n", 6);
 	exit(1);
 }
