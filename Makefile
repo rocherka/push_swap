@@ -2,7 +2,7 @@ NAME := push_swap
 
 NAME_BONUS := checker
 
-CC := cc -g
+CC := cc
 
 CFLAGS := -Wall -Wextra -Werror
 
