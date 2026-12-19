@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	ft_squrt(int size)
+static int	ft_sqrt(int size)
 {
 	int	i;
 
@@ -22,13 +22,14 @@ static int	ft_squrt(int size)
 	return (i);
 }
 
-static int	find_max(t_stack *b, int *i)
+static int	find_max(t_stack *b)
 {
 	t_content	*tmp;
 	t_content	*tmp2;
 	int			max;
+	int			i;
 
-	*i = 0;
+	i = 0;
 	max = 0;
 	tmp = b->top;
 	tmp2 = b->top;
@@ -37,40 +38,35 @@ static int	find_max(t_stack *b, int *i)
 		if (tmp->rank > tmp2->rank)
 		{
 			tmp2 = tmp;
-			*i = max;
+			i = max;
 		}
 		max++;
 		tmp = tmp->next;
 	}
-	return (*i);
+	return (i);
 }
 
-static void	ft_help_pa(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_help_pa(t_stack *a, t_stack *b, t_ops ops, int *size)
 {
-	int			i;
-	int			size;
-	static int	x;
+	int	i;
 
-	size = ft_rank(b) + 1;
-	if (x == 0)
-		x = size;
-	find_max(b, &i);
-	if (x / 2 > i)
+	i = find_max(b);
+	if (*size / 2 > i)
 	{
 		while (i-- > 0)
-			ft_rb(b, ops, flags);
+			ft_rb(b, ops);
 	}
 	else
 	{
-		i = x - i;
+		i = *size - i;
 		while (i-- > 0)
-			ft_rrb(b, ops, flags);
+			ft_rrb(b, ops);
 	}
-	ft_pa (a, b, ops, flags);
-	x--;
+	ft_pa (a, b, ops);
+	*size -= 1;
 }
 
-static void	ft_true_medium_(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_true_medium(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 	int	chunks;
@@ -79,34 +75,32 @@ static void	ft_true_medium_(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 
 	i = 0;
 	size = ft_rank(a) + 1;
-	chunks = ft_squrt(size);
+	chunks = ft_sqrt(size);
 	y = chunks;
-	if (size <= 5)
-		ft_optimized(a, b, ops, flags);
 	while (i < size)
 	{
 		if (a->top->rank < y)
 		{
-			ft_pb(a, b, ops, flags);
+			ft_pb(a, b, ops);
 			i++;
 		}
 		else
-			ft_ra (a, ops, flags);
+			ft_ra (a, ops);
 		if (i >= y)
 			y += chunks;
 	}
 	while (b->top)
-		ft_help_pa(a, b, ops, flags);
+		ft_help_pa(a, b, ops, &size);
 }
 
-void	ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_medium(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 
 	size = ft_rank(a) + 1;
 	if (size <= 5)
-		ft_optimized(a, b, ops, flags);
+		ft_optimized(a, b, ops);
 	else
-		ft_true_medium_(a, b, ops, flags);
+		ft_true_medium(a, b, ops);
 	ft_free_stack(a);
 }

@@ -22,7 +22,7 @@ static int	ft_bits(int max)
 	return (bit);
 }
 
-static void	ft_true_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_true_complex(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	max;
 	int	size;	
@@ -40,25 +40,25 @@ static void	ft_true_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 		while (x < size)
 		{
 			if (((a->top->rank >> i) & 1) == 0)
-				ft_pb (a, b, ops, flags);
+				ft_pb (a, b, ops);
 			else
-				ft_ra (a, ops, flags);
+				ft_ra (a, ops);
 			x++;
 		}
 		while (b->top)
-			ft_pa (a, b, ops, flags);
+			ft_pa (a, b, ops);
 		i++;
 	}
 }
 
-void	ft_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_complex(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 
 	size = ft_rank(a) + 1;
 	if (size <= 5)
-		ft_optimized(a, b, ops, flags);
+		ft_optimized(a, b, ops);
 	else
-		ft_true_complex(a, b, ops, flags);
+		ft_true_complex(a, b, ops);
 	ft_free_stack(a);
 }

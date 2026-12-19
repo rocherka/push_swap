@@ -16,7 +16,7 @@ static void	ft_check(long n, long sign)
 {
 	if (n > INT_MAX && sign == 1)
 		ft_exit();
-	else if (n > 2147483648 && sign == -1)
+	else if ((n * sign) < INT_MIN)
 		ft_exit();
 }
 

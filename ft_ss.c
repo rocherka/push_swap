@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	ft_ss(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_ss(t_stack *a, t_stack *b, t_ops ops)
 {
 	ft_swap(a);
 	ft_swap(b);

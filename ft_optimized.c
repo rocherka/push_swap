@@ -36,20 +36,20 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-static void	ft_sort_three(t_stack *a, t_ops ops, t_flags flags)
+static void	ft_sort_three(t_stack *a, t_ops ops)
 {
 	while (a->top)
 	{
 		if (a -> top -> nbr > a -> bottom -> nbr)
-			ft_ra(a, ops, flags);
+			ft_ra(a, ops);
 		else if (a -> top -> nbr > a -> top -> next -> nbr)
-			ft_sa(a, ops, flags);
+			ft_sa(a, ops);
 		else
 			return ;
 	}
 }
 
-static void	ft_help(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_help(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	index;
 	int	size;
@@ -58,17 +58,17 @@ static void	ft_help(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	if (index > size / 2)
 	{
 		while (index < size && index++)
-			ft_rra(a, ops, flags);
+			ft_rra(a, ops);
 	}
 	else
 	{
 		while (index --)
-			ft_ra(a, ops, flags);
+			ft_ra(a, ops);
 	}
-	ft_pb(a, b, ops, flags);
+	ft_pb(a, b, ops);
 }
 
-void	ft_optimized(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_optimized(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 	int	rep;
@@ -77,12 +77,12 @@ void	ft_optimized(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	ft_find_min(a->top, &size);
 	rep = 2;
 	if (size == 2)
-		return (ft_ra(a, ops, flags));
+		return (ft_ra(a, ops));
 	if (size == 3)
-		return (ft_sort_three(a, ops, flags));
+		return (ft_sort_three(a, ops));
 	while (rep--)
-		ft_help(a, b, ops, flags);
-	ft_sort_three(a, ops, flags);
+		ft_help(a, b, ops);
+	ft_sort_three(a, ops);
 	while (b->top)
-		ft_pa(a, b, ops, flags);
+		ft_pa(a, b, ops);
 }

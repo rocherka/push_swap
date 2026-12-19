@@ -71,11 +71,11 @@ int			ft_atoi(char *str);
 
 void		push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags);
 
-void		ft_optimized(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
+void		ft_optimized(t_stack *a, t_stack *b, t_ops ops);
 
-void		ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
-void		ft_medium(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
-void		ft_complex(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
+void		ft_simple(t_stack *a, t_stack *b, t_ops ops);
+void		ft_medium(t_stack *a, t_stack *b, t_ops ops);
+void		ft_complex(t_stack *a, t_stack *b, t_ops ops);
 
 int			ft_rank(t_stack *s);
 
@@ -87,17 +87,17 @@ void		ft_swap(t_stack *stack);
 void		ft_rotate(t_stack *stack);
 void		ft_reverse_rotate(t_stack *stack);
 
-void		ft_pa(t_stack *a, t_stack *b, t_ops op, t_flags flags);
-void		ft_pb(t_stack *a, t_stack *b, t_ops op, t_flags flags);
-void		ft_sa(t_stack *a, t_ops ops, t_flags flags);
-void		ft_sb(t_stack *b, t_ops ops, t_flags flags);
-void		ft_ra(t_stack *a, t_ops op, t_flags flags);
-void		ft_rb(t_stack *b, t_ops ops, t_flags flags);
-void		ft_rra(t_stack *a, t_ops op, t_flags flags);
-void		ft_rrb(t_stack *b, t_ops op, t_flags flags);
-void		ft_rr(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
-void		ft_rrr(t_stack *a, t_stack *b, t_ops op, t_flags flags);
-void		ft_ss(t_stack *a, t_stack *b, t_ops ops, t_flags flags);
+void		ft_pa(t_stack *a, t_stack *b, t_ops op);
+void		ft_pb(t_stack *a, t_stack *b, t_ops op);
+void		ft_sa(t_stack *a, t_ops ops);
+void		ft_sb(t_stack *b, t_ops ops);
+void		ft_ra(t_stack *a, t_ops op);
+void		ft_rb(t_stack *b, t_ops ops);
+void		ft_rra(t_stack *a, t_ops op);
+void		ft_rrb(t_stack *b, t_ops op);
+void		ft_rr(t_stack *a, t_stack *b, t_ops ops);
+void		ft_rrr(t_stack *a, t_stack *b, t_ops op);
+void		ft_ss(t_stack *a, t_stack *b, t_ops ops);
 
 void		ft_free_stack(t_stack *stack);
 void		ft_exit(void);

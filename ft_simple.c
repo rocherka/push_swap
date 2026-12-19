@@ -12,20 +12,20 @@
 
 #include "push_swap.h"
 
-static void	ft_backward(t_stack *a, int moves, t_ops ops, t_flags flags)
+static void	ft_backward(t_stack *a, int moves, t_ops ops)
 {
 	while (moves)
 	{
-		ft_ra(a, ops, flags);
+		ft_ra(a, ops);
 		moves --;
 	}
 }
 
-static void	ft_forward(t_stack *a, int moves, t_ops ops, t_flags flags)
+static void	ft_forward(t_stack *a, int moves, t_ops ops)
 {
 	while (moves)
 	{
-		ft_rra(a, ops, flags);
+		ft_rra(a, ops);
 		moves --;
 	}
 }
@@ -54,7 +54,7 @@ static int	ft_find_min(t_content *lst, int *size)
 	return (index);
 }
 
-static void	ft_true_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+static void	ft_true_simple(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	min_index;
 	int	size;
@@ -64,23 +64,23 @@ static void	ft_true_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
 	{
 		min_index = ft_find_min(a->top, &size);
 		if (min_index > size / 2)
-			ft_forward(a, (size - min_index), ops, flags);
+			ft_forward(a, (size - min_index), ops);
 		else
-			ft_backward(a, min_index, ops, flags);
-		ft_pb(a, b, ops, flags);
+			ft_backward(a, min_index, ops);
+		ft_pb(a, b, ops);
 	}
 	while (b -> top)
-		ft_pa(a, b, ops, flags);
+		ft_pa(a, b, ops);
 }
 
-void	ft_simple(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_simple(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 
 	ft_find_min(a->top, &size);
 	if (size <= 5)
-		ft_optimized(a, b, ops, flags);
+		ft_optimized(a, b, ops);
 	else
-		ft_true_simple(a, b, ops, flags);
+		ft_true_simple(a, b, ops);
 	ft_free_stack(a);
 }

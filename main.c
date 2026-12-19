@@ -37,23 +37,17 @@ int	main(int ac, char **av)
 	float		disorder;
 	t_flags		flags;
 
+	(void)ac;
 	ft_zero_stacs(&a, &b);
 	ft_zero_flags(flags);
-	if (ac > 1)
-	{
-		index = ft_parse(av);
-		ft_flags_id(av, flags);
-		ft_create_stack(index, av, &a);
-		ft_check_double(&a);
-		disorder = ft_count_disorder(&a);
-	}
-	else
-		ft_exit();
+	index = ft_parse(av);
+	ft_flags_id(av, flags);
+	ft_create_stack(index, av, &a);
+	ft_check_double(&a);
+	disorder = ft_count_disorder(&a);
 	if (a.top && a.top->next)
 		push_swap(&a, &b, disorder, flags);
 	else if (a.top == a.bottom)
-		return (0);
-	else
-		ft_exit();
+		ft_free_stack(&a);
 	return (0);
 }

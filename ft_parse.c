@@ -36,7 +36,7 @@ static int	ft_check_flags(char **av)
 	return (index);
 }
 
-static void	ft_check_error(int *i, int *j, int *count, char **av)
+static void	ft_check_error(int *i, int *j, int *nbr_found, char **av)
 {
 	if (av[*i][*j] == ' ')
 		*j += 1;
@@ -52,7 +52,7 @@ static void	ft_check_error(int *i, int *j, int *count, char **av)
 		ft_exit();
 	else
 	{
-		*count += 1;
+		*nbr_found = 1;
 		*j += 1;
 	}
 }
@@ -62,21 +62,21 @@ int	ft_parse(char **av)
 	int	i;
 	int	j;
 	int	index;
-	int	count;
+	int	nbr_found;
 
-	count = 0;
 	index = ft_check_flags(av);
 	i = index;
 	while (av[i])
 	{
+		nbr_found = 0;
 		j = 0;
 		if (av[i][j] == '\0')
 			ft_exit();
 		while (av[i][j])
 		{
-			ft_check_error(&i, &j, &count, av);
+			ft_check_error(&i, &j, &nbr_found, av);
 		}
-		if (count == 0)
+		if (nbr_found == 0)
 			ft_exit();
 		i++;
 	}

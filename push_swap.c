@@ -29,7 +29,7 @@ static void	ft_zero_ops(t_ops ops)
 
 static void	ft_adaptive(t_flags flags, float disorder)
 {
-	flags -> adaptive += 1;
+	flags -> adaptive = 1;
 	if (disorder < 0.2 && disorder)
 		flags -> simple = 1;
 	else if (disorder >= 0.2 && disorder < 0.5)
@@ -46,20 +46,21 @@ void	push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags)
 	if (!disorder)
 		ft_free_stack(a);
 	if (flags -> simple && disorder)
-		ft_simple(a, b, ops, flags);
+		ft_simple(a, b, ops);
 	else if (flags -> medium && disorder)
-		ft_medium(a, b, ops, flags);
+		ft_medium(a, b, ops);
 	else if (flags -> complex && disorder)
-		ft_complex(a, b, ops, flags);
+		ft_complex(a, b, ops);
 	else
 	{
 		ft_adaptive(flags, disorder);
 		if (flags -> simple && disorder)
-			ft_simple(a, b, ops, flags);
+			ft_simple(a, b, ops);
 		else if (flags -> medium && disorder)
-			ft_medium(a, b, ops, flags);
+			ft_medium(a, b, ops);
 		else if (flags -> complex && disorder)
-			ft_complex(a, b, ops, flags);
+			ft_complex(a, b, ops);
 	}
-	ft_bench(flags, disorder, ops);
+	if (flags -> bench)
+		ft_bench(flags, disorder, ops);
 }

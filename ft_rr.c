@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	ft_rr(t_stack *a, t_stack *b, t_ops ops, t_flags flags)
+void	ft_rr(t_stack *a, t_stack *b, t_ops ops)
 {
 	ft_rotate(a);
 	ft_rotate(b);
