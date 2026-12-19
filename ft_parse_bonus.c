@@ -12,7 +12,7 @@
 
 #include "push_swap_bonus.h"
 
-static void	ft_check_error_bonus(int *i, int *j, int *count, char **av)
+static void	ft_check_error_bonus(int *i, int *j, int *nbr_found, char **av)
 {
 	if (av[*i][*j] == ' ')
 		*j += 1;
@@ -28,7 +28,7 @@ static void	ft_check_error_bonus(int *i, int *j, int *count, char **av)
 		ft_exit_bonus();
 	else
 	{
-		*count += 1;
+		*nbr_found += 1;
 		*j += 1;
 	}
 }
@@ -37,20 +37,20 @@ void	ft_parse_bonus(char **av)
 {
 	int	i;
 	int	j;
-	int	count;
+	int	nbr_found;
 
 	i = 1;
-	count = 0;
 	while (av[i])
 	{
+		nbr_found = 0;
 		j = 0;
 		if (av[i][j] == '\0')
 			ft_exit_bonus();
 		while (av[i][j])
 		{
-			ft_check_error_bonus(&i, &j, &count, av);
+			ft_check_error_bonus(&i, &j, &nbr_found, av);
 		}
-		if (count == 0)
+		if (nbr_found == 0)
 			ft_exit_bonus();
 		i++;
 	}

@@ -22,6 +22,8 @@ float	ft_count_dissorder_bonus(t_stack *stack)
 	mistakes = 0;
 	count = 0;
 	list = stack->top;
+	if (!list -> next)
+		return (0);
 	while (list)
 	{
 		forward = list->next;

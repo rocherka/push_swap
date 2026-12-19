@@ -33,7 +33,5 @@ void	ft_push_bonus(t_stack *source, t_stack *dest)
 			tmp -> next = dest -> top;
 			dest -> top = tmp;
 		}
-		if (!source -> bottom)
-			source -> bottom = source -> top;
 	}
 }

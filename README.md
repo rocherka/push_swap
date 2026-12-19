@@ -9,7 +9,34 @@ The goal of this project is to understand complexities and utilize this knowledg
 
 The program is able to receive flags and work with them accordingly. It is also able to work adaptivly depending on the disorder of the stack if no stategy is given as a flag.
 
+### The Program's Pipeline
+The pipeline of the program is breifly represented as the following:
 
+	Input arguments
+	  |
+	  v
+	Parse flags and integer values
+	  |
+	  v
+	Identify the flags used
+	  |
+	  v
+	Fill stack a with the intigers
+	  |
+	  v
+	Check if the stack is filled with duplicates (Free the stack is there are any)
+	  |
+	  v
+	Count the disorder
+	  |
+	  v
+	Apply the needed operation to sort the stack depending on the flags used and print them on the standard output
+	  |
+	  v
+	Print the bench result is its flag is used and print it in the standard error
+	  |
+	  v
+	Free th stack a before the program finishes
 
 # Instructions
 
