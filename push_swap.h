@@ -82,7 +82,7 @@ void		ft_complex(t_stack *a, t_stack *b, t_ops ops);
 int			ft_rank(t_stack *s);
 
 void		ft_bench(t_flags flags, float disorder, t_ops ops);
-int			ft_printf(const char *format, ...);
+void		ft_printf(const char *format, ...);
 
 void		ft_push(t_stack *source, t_stack *dest);
 void		ft_swap(t_stack *stack);
