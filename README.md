@@ -120,7 +120,36 @@ The checker prints:
 	Error for invalid input or invalid operations.
 
 ### Checker's Architecture:
-???????????????????????????????????????????????????/
+
+
+	Input arguments
+	  |
+	  v
+	Parse flags and integer values
+	  |
+	  v
+	Fill stack a with the intigers
+	  |
+	  v
+	Check if the stack is filled with duplicates (Free the stack is there are any)
+	  |
+	  v
+	Receives the instructions using get_next_line from the standart input
+	 |
+	 v
+	Checks if the instruction given by the user is valid (free's and returns Error if not)
+	 |
+	 v
+	Saves the instruction in a linked list of operations
+	 |
+	 v
+	executes the operation once all of the instruction are given by the user
+	 |
+	 v
+	Outputs OK if stack a is sorted, or KO if it's not
+	 |
+	 v
+	End program
 
 # Instructions
 
