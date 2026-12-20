@@ -12,15 +12,15 @@
 
 #include "push_swap_bonus.h"
 
-static void	ft_check(long n, long sign)
+static void	ft_check_bonus(long n, long sign)
 {
 	if (n > INT_MAX && sign == 1)
-		ft_exit();
+		ft_exit_bonus();
 	else if ((n * sign) < INT_MIN)
-		ft_exit();
+		ft_exit_bonus();
 }
 
-int	ft_atoi(char *str)
+int	ft_atoi_bonus(char *str)
 {
 	long	rsl;
 	long	sign;
@@ -36,7 +36,7 @@ int	ft_atoi(char *str)
 	while (*str >= '0' && *str <= '9')
 	{
 		rsl = rsl * 10 + (*str - 48);
-		ft_check(rsl, sign);
+		ft_check_bonus(rsl, sign);
 		str++;
 	}
 	return (rsl * sign);

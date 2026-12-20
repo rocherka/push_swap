@@ -135,31 +135,51 @@ The checker prints:
 	  |
 	  v
 	Receives the instructions using get_next_line from the standart input
-	 |
-	 v
+	  |
+	  v
 	Checks if the instruction given by the user is valid (free's and returns Error if not)
-	 |
-	 v
+	  |
+	  v
 	Saves the instruction in a linked list of operations
-	 |
-	 v
+	  |
+	  v
 	executes the operation once all of the instruction are given by the user
-	 |
-	 v
+	  |
+	  v
 	Outputs OK if stack a is sorted, or KO if it's not
-	 |
-	 v
+	  |
+	  v
 	End program
 
+### Learner's Contributions:
+
+	ilbouani :
+			Atoi
+			Printf
+			Get Next Line
+			The Medium Algorithm
+			The Complex Algorithm
+			The Bonus Part
+			The Checker
+
+	rocherka :
+			Parsing
+			Stack Creation
+			The simple Algorithm
+			The flags checker and handing
+			The bench
+			The operations
+
+Please note that this project was developed collaboratively, with the active participation of both peers. Therefore, the work should be recognized as a joint effort and attributed equally to both contributors.
 # Instructions
 
 In order to use the program, you will need to following the steps bellow:
 
-- Clone the repository and navigate to the project directory:
+- Clone the repository:
 
 		git clone https://github.com/rocherka/push_swap
 
-- access the push_swap folder:
+- Access the push_swap directory:
 
 		cd push_swap
 
@@ -180,11 +200,97 @@ In order to use the program, you will need to following the steps bellow:
 		make fclean_bonus	# Remove object files and the executable of the checker
 		make re_bonus		# Recompile the checker
 
+After compiling the executable push_swap file. You will be able to use it to sort your input.
+
+- example:
+
+	./push_swap 2 1 3 6 5 8
+	ra
+	pb
+	rra
+	pb
+	pb
+	ra
+	pb
+	ra
+	pb
+	pb
+	pa
+	pa
+	pa
+	pa
+	pa
+	pa
+
+You can also use the program using `--simple`, `--medium` or `--complex` to force a specific algorithm.
+
+- example:
+
+	./push_swap --complex 2 1 3 6 5 8
+	ra
+	pb
+	pb
+	pb
+	ra
+	ra
+	pa
+	.
+	.
+	.
+
+Note that the `--adaptive` fag will result in the same behavior as using no flags.
+
+You can also use the `--bench` flag to get more details about the disorder of your input, the strategy used with its theoritical complexity, along with detail about the operations used and their total.
+
+- example :
+	./push_swap --bench 2 1 3 6 5 8
+	ra
+	pb
+	rra
+	.
+	.
+	.
+	[bench] disorder:  13.33%
+	[bench] strategy:  Adaptive / O(n²)
+	[bench] total_ops:  16
+	[bench] sa:  0  sb:  0  ss:  0  pa:  6  pb:  6
+	[bench] ra:  3  rb:  0  rr:  0  rra:  1  rrb:  0  rrr:  0
+
+Make sure to separate the flags from the numbers used as arguments.
+
+- example :
+	./push_swap --simple --medium 2 1 3 6 5 8
+	Error
+
+Besides this case, you will also see the Error message is you enter any argument that is not a number, enter a number larger than an integer, there are duplicates, an instruction doesn’t exist and/or is incorrectly formatted.
+
+If you have compiled the checker. You will be able to the executable to check if the stack a is sorted after receiving your instructions.
+
+- example :
+	./checker 2 1 3
+	sa
+	OK
+
+The program will dispay OK is the stack is sorted. KO if it is not. And Error with the wrong instructions, wrong input, stack b still full.
+
+You can also use both programs at one. push_swap will print out the instructions, while the check receives them and applies them on the same input.
+
+- example :
+
+	./push_swap 2 1 3 6 5 8 | ./checker 2 1 3 6 5 8
+	OK
 
 # Resources
-
+https://www.bigocheatsheet.com/
+https://en.wikipedia.org/wiki/Big_O_notation
 https://www.geeksforgeeks.org/c/implement-stack-in-c/
+https://en.wikipedia.org/wiki/Sorting_algorithm
+https://en.wikipedia.org/wiki/Selection_sort
+https://codegolf.stackexchange.com/questions/238329/chunk-sort-a-sequence
+https://en.wikipedia.org/wiki/Radix_sort
 
-These resources served as the foundation for developing this library and ensuring its functions follow the expected standards and behavior.
 
-AI was used as a learning and research tool to gain a deeper understanding of C concepts, clarify function behavior and explore implementation approaches.
+These resources served as the foundation for developing this program and ensuring its functions follow the expected standards and behavior.
+
+AI was used as a learning and research tool to gain a deeper understanding of C concepts and algorithms with their time complexities, clarify function behavior and explore implementation approaches.
+It was also used to generate edge cases test to confirm that the project is behaving in a unified manner
