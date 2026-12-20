@@ -125,7 +125,7 @@ The checker prints:
 	Input arguments
 	  |
 	  v
-	Parse flags and integer values
+	Parse integer values
 	  |
 	  v
 	Fill stack a with the intigers
@@ -156,7 +156,6 @@ The checker prints:
 	ilbouani :
 			Atoi
 			Printf
-			Get Next Line
 			The Medium Algorithm
 			The Complex Algorithm
 			The Bonus Part

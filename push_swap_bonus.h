@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:08:12 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/20 15:50:10 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:46:58 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,9 @@ char		*ft_strdup_bonus(const char *str);
 char		*ft_strjoin_bonus(char *dest, char *src);
 char		*get_next_line_bonus(int fd);
 
-t_op		*ft_content(char *line);
+t_op		*ft_content_bonus(char *line);
 int			ft_check_instr_bonus(char *line);
-void		ft_free_list(t_op *list);
+void		ft_free_list_bonus(t_op *list);
 void		ft_error_free_bonus(char *line, t_op *list, t_stack *a, t_stack *b);
 
 void		ft_rrb_bonus(t_stack *b);

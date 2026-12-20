@@ -6,13 +6,13 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 20:41:51 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/20 15:56:52 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:48:13 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-void	ft_free_list(t_op *list)
+void	ft_free_list_bonus(t_op *list)
 {
 	t_op	*tmp;
 
@@ -29,13 +29,13 @@ void	ft_error_free_bonus(char *line, t_op *list, t_stack *a, t_stack *b)
 {
 	free(line);
 	get_next_line_bonus(-1);
-	ft_free_list(list);
+	ft_free_list_bonus(list);
 	ft_free_stack_bonus(a->top);
 	ft_free_stack_bonus(b->top);
 	ft_exit_bonus();
 }
 
-t_op	*ft_content(char *line)
+t_op	*ft_content_bonus(char *line)
 {
 	t_op	*tmp;
 
