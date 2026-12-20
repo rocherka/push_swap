@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 20:41:51 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/20 11:37:21 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:56:52 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	ft_free_list(t_op *list)
 void	ft_error_free_bonus(char *line, t_op *list, t_stack *a, t_stack *b)
 {
 	free(line);
+	get_next_line_bonus(-1);
 	ft_free_list(list);
 	ft_free_stack_bonus(a->top);
 	ft_free_stack_bonus(b->top);

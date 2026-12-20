@@ -6,7 +6,7 @@
 /*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:31:59 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/13 16:07:08 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:55:57 by ilbouani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap_bonus.h"
@@ -86,7 +86,11 @@ char	*get_next_line_bonus(int fd)
 
 	line = NULL;
 	if (fd < 0)
+	{
+		free(stash);
+		stash = NULL;
 		return (NULL);
+	}
 	stash = ft_get_stash_bonus(stash, fd);
 	if (!stash)
 		return (NULL);
