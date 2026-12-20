@@ -282,11 +282,17 @@ You can also use both programs at one. push_swap will print out the instructions
 
 # Resources
 https://www.bigocheatsheet.com/
+
 https://en.wikipedia.org/wiki/Big_O_notation
+
 https://www.geeksforgeeks.org/c/implement-stack-in-c/
+
 https://en.wikipedia.org/wiki/Sorting_algorithm
+
 https://en.wikipedia.org/wiki/Selection_sort
+
 https://codegolf.stackexchange.com/questions/238329/chunk-sort-a-sequence
+
 https://en.wikipedia.org/wiki/Radix_sort
 
 
