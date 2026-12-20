@@ -1,24 +1,62 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print.c                                            :+:      :+:    :+:   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ilbouani <ilbouani@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 10:32:50 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/15 15:33:32 by ilbouani         ###   ########.fr       */
+/*   Updated: 2026/12/20 09:35:55 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ft_putstr(char *str);
-static int	ft_decimal(int nb);
-static int	ft_putchar(char c);
-
 static int	ft_putchar(char c)
 {
 	return (write (2, &c, 1));
+}
+
+static int	ft_decimal(int nb)
+{
+	long	n;
+	int		len;
+	int		rv;
+
+	len = 0;
+	n = nb;
+	if (n < 0)
+	{
+		n = -n;
+		if (ft_putchar('-') == -1)
+			return (-1);
+		len++;
+	}
+	if (n > 9)
+	{
+		rv = ft_decimal(n / 10);
+		if (rv == -1)
+			return (-1);
+		len++;
+	}
+	if (ft_putchar((n % 10) + 48) == -1)
+		return (-1);
+	len++;
+	return (len);
+}
+
+static int	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (ft_putchar(str[i]) == -1)
+			return (-1);
+		i++;
+	}
+	return (i);
 }
 
 static int	ft_conve(char id, va_list all)
@@ -35,47 +73,6 @@ static int	ft_conve(char id, va_list all)
 	else
 		return (-1);
 	return (count);
-}
-
-static int	ft_decimal(int nb)
-{
-	char	c;
-	long	n;
-	int		count;
-
-	count = 0;
-	n = nb;
-	if (n < 0)
-	{
-		n = -n;
-		if (write (2, "-", 1) == -1)
-			return (-1);
-		count++;
-	}
-	if (n > 9)
-	{
-		ft_decimal(n / 10);
-		count++;
-	}
-	c = n % 10 + 48;
-	if (write (2, &c, 1) == -1)
-		return (-1);
-	count++;
-	return (count);
-}
-
-static int	ft_putstr(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (write (2, &str[i], 1) == -1)
-			return (-1);
-		i++;
-	}
-	return (i);
 }
 
 int	ft_printf(const char *format, ...)

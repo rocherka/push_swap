@@ -3,14 +3,80 @@
 
 # Description
 
-push_swap is a program that sorts intigers inside a stack using a chosen algorithm.
+push_swap is a program that sorts intigers inside a stack using a chosen algorithm and prints the operations used to sort it.
 
 The goal of this project is to understand complexities and utilize this knowledge in the process of sorting a stack using a specific set of operations.
 
 The program is able to receive flags and work with them accordingly. It is also able to work adaptivly depending on the disorder of the stack if no stategy is given as a flag.
+### The Operations:
+The following operations are used to sort the stack a:
 
-### The Program's Pipeline
-The pipeline of the program is breifly represented as the following:
+		sa		|  Swap the first two values in stack a
+		sb		|  Swap the first two values in stack b
+		ss		|  Swaps using sa and sb
+		pa		|  Push the top value from b to a
+		pb		|  Push the top value from a to b
+		ra		|  Rotate stack a upward
+		rb		|  Rotate stack b upward
+		rr		|  Rotates using ra and rb
+		rra		|  Reverse rotate stack a
+		rrb		|  Reverse rotate stack b
+		rrr		|  Reverse rotates rra and rrb
+
+### The Stack:
+
+To apply the operations above, the concept of stack must be comprehented as a data structure which following the last in first out principle.
+
+This information can be linked with the project to understand that the first element wrote to run the program is the top of the stack.
+
+In this case, The stack is represented as a structer type `t_stack` which has two pointers to both ends (Top and Bottom):
+
+	typedef struct s_stack
+	{
+		t_content	*top;
+		t_content	*bottom;
+	}		t_stack;
+
+Those pointers themselves are type `t_content` which points to the same type, concidering them as nodes from a linked list:
+
+	typedef struct s_content
+	{
+		struct s_content	*next;
+		int					rank;
+		int					nbr;
+	}	t_content;
+
+next : a pointer to the next node.
+
+rank : the rank of the number starting from zero.
+
+nbr : the number collected from the arguments.
+
+### Chosen Sorting Algorithms:
+
+Three sorting strategies are implemented to accommodate different input sizes and optimize the number of operations generated.
+
+#### Simple — Selection Sort:
+
+Selection Sort repeatedly identifies the smallest element in stack a and moves it to stack b. Once all elements have been transferred, they are pushed back to a, producing an ascending sequence with a time complexity of O(n²).
+
+Its predictable behavior and straightforward implementation make it effective for the purpose of sorting the element in the smallest number of operations as possible.
+
+#### Medium — Chunk-based Sort:
+
+Chunk-based sorting partitions elements into groups according to their ranks. These groups are progressively transferred from a to b, using rotations to optimize their positioning. Elements are then retrieved in descending rank order to reconstruct the sorted stack a with a time complexity of O(n√n) 
+
+Grouping reduces the need for repeated global searches and allows rotations to be used more strategically.
+
+#### Complex — Radix Sort:
+
+Radix Sort processes the binary representation of element ranks, starting from the least significant bit. Elements are distributed between stacks a and b according to each bit's value, then reunited before processing the next bit. All done with a time complexity of O(n log n)
+Space complexity: O(n) auxiliary space.
+
+Radix Sort is chosen not only for its O(n log n) complexity, but also for its compatibility with the restricted push_swap instruction set. Providing a systematic sorting process without requiring additional data structures or complex stack manipulation.
+
+### Push_swap's Architecture:
+The program follows a sequence of steps, starting with the input arguments and ending with memory deallocation. The general workflow is represented below:
 
 	Input arguments
 	  |
@@ -36,13 +102,59 @@ The pipeline of the program is breifly represented as the following:
 	Print the bench result is its flag is used and print it in the standard error
 	  |
 	  v
-	Free th stack a before the program finishes
+	Free the stack a before the program finishes
+	  |
+	  v
+	End program
+
+### Checker:
+
+The bonus checker executes operations read from standard input and verifies the final state.
+
+It can do so either by reading the operations printed by the push_swap program. Or by receiving input from the user.
+
+The checker prints:
+
+	OK when stack a is sorted and stack b is empty.
+	KO when the operation sequence does not sort the input.
+	Error for invalid input or invalid operations.
+
+### Checker's Architecture:
+???????????????????????????????????????????????????/
 
 # Instructions
 
-### Chosen Algorithm
+In order to use the program, you will need to following the steps bellow:
+
+- Clone the repository and navigate to the project directory:
+
+		git clone https://github.com/rocherka/push_swap
+
+- access the push_swap folder:
+
+		cd push_swap
+
+- Compile the project using the provided Makefile:
+
+		make
+
+- To compile the checker, you are able to use the following command:
+
+		make bonus
+
+- Additional commands:
+
+		make clean  # Remove object files of push_swap
+		make fclean # Remove object files and the library of push_swap
+		make re     # Recompile push_swap
+		make clean_bonus  # Remove object files of the checker
+		make fclean_bonus # Remove object files and the library of the checker
+		make re_bonus     # Recompile the checker
+
 
 # Resources
+
+https://www.geeksforgeeks.org/c/implement-stack-in-c/
 
 These resources served as the foundation for developing this library and ensuring its functions follow the expected standards and behavior.
 
