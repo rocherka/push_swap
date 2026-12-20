@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 16:18:53 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/17 16:20:28 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/20 10:28:08 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ static void	ft_sort_three(t_stack *a, t_ops ops)
 			ft_ra(a, ops);
 		else if (a -> top -> nbr > a -> top -> next -> nbr)
 			ft_sa(a, ops);
+		else if (a -> top -> next -> nbr > a -> bottom -> nbr)
+			ft_rra(a, ops);
 		else
 			return ;
 	}

@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:22:41 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/18 10:39:33 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/20 10:39:00 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,8 @@ int			ft_strcmp(char *s1, char *s2);
 int			ft_atoi(char *str);
 
 void		push_swap(t_stack *a, t_stack *b, float disorder, t_flags flags);
+
+int			ft_list_size(t_stack *stack);
 
 void		ft_optimized(t_stack *a, t_stack *b, t_ops ops);
 

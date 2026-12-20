@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:52 by ilbouani          #+#    #+#             */
-/*   Updated: 2026/12/18 09:59:31 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/20 10:33:55 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	ft_complex(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 
-	size = ft_rank(a) + 1;
+	size = ft_list_size(a);
 	if (size <= 5)
 		ft_optimized(a, b, ops);
 	else

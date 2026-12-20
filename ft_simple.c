@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:22:07 by rocherka          #+#    #+#             */
-/*   Updated: 2026/12/18 10:47:38 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/12/20 10:33:26 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ void	ft_simple(t_stack *a, t_stack *b, t_ops ops)
 {
 	int	size;
 
-	ft_find_min(a->top, &size);
+	size = ft_list_size(a);
 	if (size <= 5)
 		ft_optimized(a, b, ops);
 	else

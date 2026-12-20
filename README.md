@@ -144,12 +144,12 @@ In order to use the program, you will need to following the steps bellow:
 
 - Additional commands:
 
-		make clean  # Remove object files of push_swap
-		make fclean # Remove object files and the library of push_swap
-		make re     # Recompile push_swap
-		make clean_bonus  # Remove object files of the checker
-		make fclean_bonus # Remove object files and the library of the checker
-		make re_bonus     # Recompile the checker
+		make clean			# Remove object files of push_swap
+		make fclean 		# Remove object files and the executable of push_swap
+		make re				# Recompile push_swap
+		make clean_bonus	# Remove object files of the checker
+		make fclean_bonus	# Remove object files and the executable of the checker
+		make re_bonus		# Recompile the checker
 
 
 # Resources
